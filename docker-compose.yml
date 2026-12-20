@@ -84,6 +84,17 @@ services:
   #   # environment:
   #   #   - ALLOWED_ORIGIN=https://app.mag-towers.xyz
 
+  calls-back:
+    image: calls-back:latest
+    pull_policy: never
+    container_name: calls-back
+    restart: always
+    environment:
+      - ALLOWED_ORIGIN=https://calls.mag-towers.xyz
+      - PORT=3000
+    networks:
+      - towers-network
+
   calls-app:
     image: redishko/calls-app:latest
     container_name: calls-app
