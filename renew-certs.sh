@@ -6,4 +6,4 @@ certbot renew --quiet \
   --config-dir "$DIR/certbot/conf" \
   --work-dir /tmp/certbot-work \
   --logs-dir /tmp/certbot-logs \
-  --deploy-hook "cd $DIR && docker compose restart nginx-proxy turn"
+  --deploy-hook "docker compose -f $DIR/docker-compose.yml restart nginx-proxy turn"
