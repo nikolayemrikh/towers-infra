@@ -63,16 +63,6 @@ services:
       - "--cert=/etc/letsencrypt/live/turn.mag-towers.xyz/fullchain.pem"
       - "--pkey=/etc/letsencrypt/live/turn.mag-towers.xyz/privkey.pem"
 
-  certbot:
-    image: certbot/certbot
-    container_name: certbot
-    volumes:
-      - ./certbot/conf:/etc/letsencrypt
-      - ./certbot/www:/var/www/certbot
-    entrypoint: "/bin/sh -c 'trap exit TERM; while :; do certbot renew --webroot -w /var/www/certbot --quiet; sleep 12h & wait $${!}; done'"
-    networks:
-      - towers-network
-
   # calls-telegram-bot:
   #   image: redishko/calls-telegram-bot:latest
   #   container_name: calls-telegram-bot
